@@ -73,6 +73,9 @@ app.post('/tasks', (req, res) => {
   res.status(201).json(task);
 });
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// Only start the server if this file is run directly (not imported by tests)
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
 
 module.exports = { app, tasks };
